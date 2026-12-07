@@ -1,4 +1,6 @@
-/* Çerez izni (KVKK). Ziyaretçi izin vermeden Google etiketi yüklenmez ve hiçbir ölçüm çerezi yazılmaz.
+/* Çerez izni (KVKK), Google "gelişmiş izin modu". Google etiketi her ziyarette yüklenir; izin yoksa çerez yazmaz,
+   reklam tıklama kimliği gönderilmez (ads_data_redaction) ve Google'a yalnızca çerezsiz sayım sinyali gider.
+   İzin verilince Google çerezleri normal çalışır.
    Analitik = Google Analytics (G-GK8KT1NMHH), Reklam = Google Ads (AW-18247498879).
    Seçim bu cihazda localStorage'da "ki-cerez" anahtarıyla tutulur (çerez değil). Sayfanın altındaki
    "Çerez tercihleri" düğmesi bandı yeniden açar; izin geri alınınca Google çerezleri silinir. */
@@ -7,7 +9,7 @@
   var en = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var T = en ? {
     title: 'Cookie preferences',
-    text: 'Our site works without cookies. If you allow it, we use cookies to measure visits (Google Analytics) and to see how our ads perform (Google Ads). You can change your choice at any time from “Cookie preferences” at the bottom of the page.',
+    text: 'Our site works without cookies. If you allow it, we use cookies to measure visits (Google Analytics) and to see how our ads perform (Google Ads). If you don’t, no cookies are set and Google only receives an anonymous, cookieless count. You can change your choice at any time from “Cookie preferences” at the bottom of the page.',
     all: 'Accept all', none: 'Necessary only', manage: 'Manage preferences', save: 'Save my choices',
     policy: 'Privacy & cookies', policyUrl: '/en/privacy/',
     nec: 'Necessary', necD: 'Remembers your choice on this device. Cannot be turned off.',
@@ -15,7 +17,7 @@
     mk: 'Advertising', mkD: 'Shows how many booking requests our ads bring (Google Ads).'
   } : {
     title: 'Çerez tercihleri',
-    text: 'Sitemiz çalışmak için çereze ihtiyaç duymaz. İzin verirseniz ziyaretleri ölçmek (Google Analytics) ve reklamlarımızın sonucunu görmek (Google Ads) için çerez kullanırız. Seçiminizi sayfanın altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman değiştirebilirsiniz.',
+    text: 'Sitemiz çalışmak için çereze ihtiyaç duymaz. İzin verirseniz ziyaretleri ölçmek (Google Analytics) ve reklamlarımızın sonucunu görmek (Google Ads) için çerez kullanırız. İzin vermezseniz çerez yazılmaz; Google’a yalnızca çerezsiz ve kimliksiz bir sayım sinyali gider. Seçiminizi sayfanın altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman değiştirebilirsiniz.',
     all: 'Tümünü kabul et', none: 'Yalnızca zorunlu', manage: 'Tercihleri yönet', save: 'Seçimlerimi kaydet',
     policy: 'Gizlilik ve çerezler', policyUrl: '/gizlilik-politikasi/',
     nec: 'Zorunlu', necD: 'Seçiminizi bu cihazda hatırlar. Kapatılamaz.',
@@ -26,11 +28,12 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('set', 'ads_data_redaction', true);
 
   var consent = null;
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.v === V) consent = saved; } catch (e) {}
 
-  var loaded = false, cfg = {};
+  var loaded = false;
   function loadTag(id) {
     if (loaded) return; loaded = true;
     gtag('js', new Date());
@@ -50,9 +53,6 @@
   function apply() {
     var g = function (v) { return v ? 'granted' : 'denied'; };
     gtag('consent', 'update', { analytics_storage: g(consent.an), ad_storage: g(consent.mk), ad_user_data: g(consent.mk), ad_personalization: g(consent.mk) });
-    if (consent.an || consent.mk) loadTag(consent.mk ? AW : GA);
-    if (consent.mk && !cfg.aw) { cfg.aw = 1; gtag('config', AW); }
-    if (consent.an && !cfg.ga) { cfg.ga = 1; gtag('config', GA); }
     if (!consent.an) dropCookies(/^_ga(_|$)/);
     if (!consent.mk) dropCookies(/^_gcl_/);
   }
@@ -110,6 +110,8 @@
   }
 
   if (consent) apply();
+  // Gelişmiş izin modu: etiket izinden bağımsız yüklenir; izin durumu yukarıda önceden ayarlandı.
+  loadTag(AW); gtag('config', GA); gtag('config', AW);
   function start() { build(); if (!consent) open(false); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
