@@ -1,0 +1,39 @@
+AÇILIŞ GİRİŞİ — Köksal İnce
+=====================================================================
+Ne yapar
+  Site açılınca tam ekran, yaklaşık 6,3 saniyelik 3D bir giriş oynatır:
+  Altın saplı makas dönerek gelir, ekranın ortasından bir çizgi keser; kesik altın bir
+  ışık çizgisi olarak kalır, ad belirir, sonra ekran o kesikten ikiye ayrılıp siteyi açar.
+  Bittiğinde kendini tümüyle kaldırır; sayfanın geri kalanına dokunmaz.
+  Video, görsel ya da model dosyası yoktur; her şey kodla çizilir.
+
+Dosyalar
+  giris.js            Yayınlanan tek dosya (çekirdek + sahne + Three.js'in kullanılan parçaları).
+  three-LICENSE.txt   Three.js lisansı (MIT).
+  kaynak/cekirdek.js  Ortak çekirdek: tuval, zaman, kapak, "Geç" düğmesi, temizlik. Bütün sitelerde aynıdır.
+  kaynak/sahne.js     Bu siteye özel sahne: ne çizileceği, renkler, ad ve alt satır, zaman çizelgesi.
+  kaynak/derle.sh     giris.js'i kaynaktan yeniden üretir (internet + npx gerekir).
+  Sayfadaki kapı      index.html ve en/index.html içinde <!-- giris:bas --> ile <!-- giris:son --> arasındaki blok:
+                      kapak rengi + yazı tipleri (stil) ve oynatma kararı (kısa script).
+
+Kurallar (kapı ve çekirdek uygular)
+  - Ziyaret başına bir kez oynar; sayfa yenilenince yeniden oynar. Site içinden ana sayfaya
+    dönünce ve tarayıcının geri tuşuyla gelince oynamaz.
+  - Her an geçilebilir: tıklama, herhangi bir tuş, kaydırma ya da "Geç" düğmesi.
+  - 3D üç saniyede hazır olmazsa kapak kalkar, site girişsiz açılır.
+  - "Hareketi azalt" açıksa, veri tasarrufu açıksa, cihaz çok zayıfsa (≤ 2 GB bellek),
+    tarayıcı WebGL2 desteklemiyorsa ve arama motoru botlarında hiç oynamaz;
+    bu durumlarda giris.js indirilmez bile.
+  - Kaydırmaya bağlı hiçbir şey yoktur.
+
+Bu siteye özel
+  - Yalnızca Türkçe ve İngilizce ana sayfada vardır; hizmet sayfalarında yoktur.
+
+Değiştirmek için
+  Metin, renk, süre:  kaynak/sahne.js → sonra ./giris/kaynak/derle.sh
+  Yazı tipi, kapak rengi: sayfadaki kapı bloğunun <style> satırı (--giris-… değişkenleri).
+  Tümüyle kapatmak:   sayfadaki kapı bloğunu (iki işaret arası) silmek yeterlidir.
+
+Yerelde denemek (yalnızca localhost'ta çalışır)
+  ?giris=tut          Oynatmadan bekletir; konsolda __giris.dondur(3000) ile istenen kare görülür.
+  Yeniden oynatmak    Sayfayı yenilemek yeterli (yenilemede her zaman oynar).
