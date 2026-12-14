@@ -2,8 +2,20 @@
 (function(){
   var nav=document.querySelector('.nav'),menu=document.querySelector('.menu');
   if(nav&&!nav.classList.contains('solid')){addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>30)},{passive:true})}
-  if(menu){menu.addEventListener('click',function(){document.body.classList.toggle('menu-open');var o=document.body.classList.contains('menu-open');menu.textContent=o?'×':'☰';menu.setAttribute('aria-expanded',o)})}
-  document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');if(menu)menu.textContent='☰'})});
+  if(menu){
+    var tr=(document.documentElement.lang||'tr').slice(0,2)!=='en';
+    var setMenu=function(o){
+      document.body.classList.toggle('menu-open',o);
+      menu.textContent=o?'×':'☰';
+      menu.setAttribute('aria-expanded',o?'true':'false');
+      menu.setAttribute('aria-label',o?(tr?'Menüyü kapat':'Close menu'):(tr?'Menüyü aç':'Open menu'));
+    };
+    menu.addEventListener('click',function(){setMenu(!document.body.classList.contains('menu-open'))});
+    document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open')){setMenu(false);menu.focus()}});
+    /* Masaüstü genişliğine dönülürse açık menü kilitli kalmasın */
+    if(window.matchMedia){var mq=matchMedia('(min-width:901px)'),off=function(e){if(e.matches)setMenu(false)};mq.addEventListener?mq.addEventListener('change',off):mq.addListener(off)}
+  }
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}})},{threshold:.1});
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
@@ -24,7 +36,7 @@ document.addEventListener('click',function(e){
 /* Randevu formu: seçimleri WhatsApp mesajına çevirir (veri sitede saklanmaz) */
 (function(){
   var f=document.getElementById('randevu-form'); if(!f) return;
-  var d=f.querySelector('input[type=date]'); if(d){var t=new Date();d.min=t.toISOString().slice(0,10)}
+  var d=f.querySelector('input[type=date]'); if(d){try{d.min=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date())}catch(x){}}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var g=function(n){var el=f.elements[n];return el&&el.value?el.value.trim():''};

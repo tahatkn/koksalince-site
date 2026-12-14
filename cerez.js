@@ -9,7 +9,8 @@
   var en = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var T = en ? {
     title: 'Cookie preferences',
-    text: 'Our site works without cookies. If you allow it, we use cookies to measure visits (Google Analytics) and to see how our ads perform (Google Ads). If you don’t, no cookies are set and Google only receives an anonymous, cookieless count. You can change your choice at any time from “Cookie preferences” at the bottom of the page.',
+    text: 'Our site works without cookies. If you allow it, we use cookies to measure visits (Google Analytics) and ad results (Google Ads). If you don’t, no cookies are set; Google only receives an anonymous, cookieless count.',
+    change: 'You can change your choice at any time from “Cookie preferences” at the bottom of the page.',
     all: 'Accept all', none: 'Necessary only', manage: 'Manage preferences', save: 'Save my choices',
     policy: 'Privacy & cookies', policyUrl: '/en/privacy/',
     nec: 'Necessary', necD: 'Remembers your choice on this device. Cannot be turned off.',
@@ -17,7 +18,8 @@
     mk: 'Advertising', mkD: 'Shows how many booking requests our ads bring (Google Ads).'
   } : {
     title: 'Çerez tercihleri',
-    text: 'Sitemiz çalışmak için çereze ihtiyaç duymaz. İzin verirseniz ziyaretleri ölçmek (Google Analytics) ve reklamlarımızın sonucunu görmek (Google Ads) için çerez kullanırız. İzin vermezseniz çerez yazılmaz; Google’a yalnızca çerezsiz ve kimliksiz bir sayım sinyali gider. Seçiminizi sayfanın altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman değiştirebilirsiniz.',
+    text: 'Sitemiz çerezsiz çalışır. İzin verirseniz ziyaretleri (Google Analytics) ve reklam sonuçlarını (Google Ads) ölçmek için çerez kullanırız. İzin vermezseniz çerez yazılmaz; Google’a yalnızca çerezsiz ve kimliksiz bir sayım sinyali gider.',
+    change: 'Seçiminizi sayfanın altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman değiştirebilirsiniz.',
     all: 'Tümünü kabul et', none: 'Yalnızca zorunlu', manage: 'Tercihleri yönet', save: 'Seçimlerimi kaydet',
     policy: 'Gizlilik ve çerezler', policyUrl: '/gizlilik-politikasi/',
     nec: 'Zorunlu', necD: 'Seçiminizi bu cihazda hatırlar. Kapatılamaz.',
@@ -71,7 +73,7 @@
   function build() {
     box = el('section', { 'class': 'ck', id: 'ck', 'aria-labelledby': 'ckTitle', hidden: '' },
       '<h2 id="ckTitle">' + T.title + '</h2><p>' + T.text + '</p>' +
-      '<div class="ck-cats" id="ckPrefs" hidden>' + row('nec', true) + row('an') + row('mk') + '</div>' +
+      '<div class="ck-cats" id="ckPrefs" hidden>' + row('nec', true) + row('an') + row('mk') + '<p class="ck-note">' + T.change + '</p></div>' +
       '<div class="ck-btns"><button type="button" class="ck-btn" id="ckAll">' + T.all + '</button>' +
       '<button type="button" class="ck-btn" id="ckNone">' + T.none + '</button>' +
       '<button type="button" class="ck-btn line" id="ckSave" hidden>' + T.save + '</button></div>' +
