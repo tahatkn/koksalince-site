@@ -1,9 +1,9 @@
 AÇILIŞ GİRİŞİ — Köksal İnce
 =====================================================================
 Ne yapar
-  Site açılınca tam ekran, yaklaşık 6,3 saniyelik 3D bir giriş oynatır:
-  Altın saplı makas dönerek gelir, ekranın ortasından bir çizgi keser; kesik altın bir
-  ışık çizgisi olarak kalır, ad belirir, sonra ekran o kesikten ikiye ayrılıp siteyi açar.
+  Site açılınca tam ekran, 4 saniyelik 3D bir giriş oynatır:
+  Altın saplı makas soldan girer ve durmadan sağa kayarken ekranı boydan boya keser; kesik
+  altın bir ışık çizgisi olarak kalır, ad belirir, sonra ekran o kesikten ikiye ayrılıp siteyi açar.
   Bittiğinde kendini tümüyle kaldırır; sayfanın geri kalanına dokunmaz.
   Video, görsel ya da model dosyası yoktur; her şey kodla çizilir.
 
